@@ -1,47 +1,22 @@
+/* Dark-only synthwave palette. Accent is #8538ff with a hot pink partner. */
 :root {
-  --bg: #f7f6f2;
-  --surface: #ffffff;
-  --surface-2: #efede6;
-  --text: #1c1f23;
-  --muted: #5b6168;
-  --border: #dedad0;
-  --accent: #0f766e;
-  --accent-soft: #d5ede9;
-  --accent-text: #0b5c55;
-  --shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.06);
+  --bg: #07060b;
+  --surface: #100d18;
+  --surface-2: #181324;
+  --text: #ece8f5;
+  --muted: #a59dba;
+  --border: #2a2140;
+  --accent: #8538ff;
+  --accent-2: #ff3ea5;
+  --accent-3: #2de2e6;
+  --accent-soft: #241446;
+  --accent-text: #b78cff;
+  --gradient: linear-gradient(100deg, #8538ff 0%, #c13cff 45%, #ff3ea5 100%);
+  --glow: 0 0 0 1px rgba(133, 56, 255, 0.35), 0 10px 40px rgba(133, 56, 255, 0.25);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.35);
   --radius: 14px;
   --mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans TC', 'Helvetica Neue', Arial, sans-serif;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: #111416;
-    --surface: #181c1f;
-    --surface-2: #20252a;
-    --text: #e8eaec;
-    --muted: #9aa3ab;
-    --border: #2b3238;
-    --accent: #2dd4bf;
-    --accent-soft: #123532;
-    --accent-text: #5eead4;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme='dark'] {
-  --bg: #111416;
-  --surface: #181c1f;
-  --surface-2: #20252a;
-  --text: #e8eaec;
-  --muted: #9aa3ab;
-  --border: #2b3238;
-  --accent: #2dd4bf;
-  --accent-soft: #123532;
-  --accent-text: #5eead4;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
   color-scheme: dark;
 }
 
@@ -54,16 +29,27 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+  background: var(--bg);
 }
 
 body {
   margin: 0;
-  background: var(--bg);
+  min-height: 100vh;
   color: var(--text);
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(900px 500px at 85% -5%, rgba(133, 56, 255, 0.22), transparent 70%),
+    radial-gradient(700px 420px at 0% 10%, rgba(255, 62, 165, 0.1), transparent 70%),
+    var(--bg);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
 }
 
 a {
@@ -75,6 +61,13 @@ h2,
 h3 {
   line-height: 1.2;
   margin: 0;
+}
+
+.gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .container {
@@ -95,7 +88,7 @@ section {
 .eyebrow {
   font-family: var(--mono);
   font-size: 13px;
-  color: var(--accent-text);
+  color: var(--accent-2);
   letter-spacing: 0.04em;
   margin-bottom: 8px;
   display: block;
@@ -122,6 +115,13 @@ section {
   color: var(--text);
   border: 1px solid var(--border);
   white-space: nowrap;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+/* Same hover as .btn */
+.chip:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
 }
 
 .card {
@@ -129,6 +129,11 @@ section {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  border-color: rgba(133, 56, 255, 0.55);
 }
 
 .btn {
@@ -144,7 +149,7 @@ section {
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .btn:hover {
@@ -153,23 +158,18 @@ section {
 }
 
 .btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--gradient);
+  border-color: transparent;
   color: #fff;
+  box-shadow: 0 6px 24px rgba(193, 60, 255, 0.35);
 }
 
-:root[data-theme='dark'] .btn.primary {
-  color: #062a26;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .btn.primary {
-    color: #062a26;
-  }
+.btn.primary:hover {
+  box-shadow: 0 8px 32px rgba(255, 62, 165, 0.45);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-2);
   outline-offset: 2px;
 }
 
@@ -188,5 +188,6 @@ section {
   }
   * {
     transition: none !important;
+    animation: none !important;
   }
 }

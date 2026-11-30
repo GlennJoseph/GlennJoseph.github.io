@@ -18,7 +18,7 @@ npm run preview
 
 ## Editing content
 
-All text (profile, skills, projects, lessons, links) lives in `src/data/portfolio.js`.
+All text (profile, skills, projects, hobbies, links) lives in `src/data/portfolio.js`.
 Components in `src/components/` only handle layout.
 
 - Photo: put an image in `public/` and set `profile.photo` (for example `'/photo.jpg'`)

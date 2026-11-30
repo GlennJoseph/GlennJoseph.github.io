@@ -26,7 +26,7 @@ const visible = computed(() => projects.filter((p) => matches(p, active.value)))
       <div class="section-head">
         <span class="eyebrow">// projects</span>
         <h2>Selected work</h2>
-        <p>Client and employer names are left out. Each card covers the problem, my role, the stack and the decisions that mattered.</p>
+        <p>Client and employer names are left out. Each card covers what the project is, my role, the stack and what I did.</p>
       </div>
 
       <div class="filters" role="group" aria-label="Filter projects by technology">
@@ -57,12 +57,6 @@ const visible = computed(() => projects.filter((p) => matches(p, active.value)))
 </template>
 
 <style scoped>
-.projects {
-  background: var(--surface-2);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -88,7 +82,8 @@ const visible = computed(() => projects.filter((p) => matches(p, active.value)))
 .filter.on {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--bg);
+  color: #fff;
+  box-shadow: 0 0 16px rgba(133, 56, 255, 0.5);
 }
 
 .list {

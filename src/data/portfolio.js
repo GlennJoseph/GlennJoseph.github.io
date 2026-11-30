@@ -3,37 +3,66 @@
 
 export const profile = {
   name: 'Glenn',
-  title: 'Full-Stack Web Developer',
+  title: 'Building things for the web',
   tagline:
-    'I build the backend that keeps online stores running: multi-tenant data, search, payments, logistics and the webhooks that tie them together.',
+    'I\'m a Full-Stack Web Developer with over 7 years of experience who builds reliable, clean, and modern website solutions.',
   location: 'Taiwan market focus',
-  // Put a photo in /public (for example /public/photo.jpg) and set the path here.
-  photo: '',
-  about: [
-    'Full-stack web developer, strongest on the PHP and Laravel backend.',
-    'Team lead on a 3-person e-commerce engineering team inside a larger dev organization.',
-    'Years of hands-on work with the Duda website platform, Taiwan payment and logistics providers, and multi-tenant Firebase and Firestore architecture.',
-    'I like spike-first planning, clear failure logging and writing things down so the next person does not have to guess.',
+  // Files in /public are served from the site root, so /public/idsquare.png is '/idsquare.png'.
+  photo: '/idsquare.png',
+  // Put the PDF in /public with this exact name.
+  resume: '/resume-deleon-2027.pdf',
+  email: 'glennjosephdl@gmail.com',
+  journey: [
+    { years: '2021 - 2026', role: 'Web Developer Supervisor', note: 'Leading the dev team, integrations and harder technical work.' },
+    { years: '2020 - 2021', role: 'Web Developer', note: 'Custom workarounds on the Duda platform with HTML, CSS, JS, jQuery and PHP.' },
+    { years: '2019 - 2020', role: 'Web Designer', note: 'Website mock-ups and logos in Photoshop, then building the sites in Duda.' },
+    { years: '2014 - 2018', role: 'BS Computer Science', note: 'Batangas State University' },
   ],
-  highlights: [
-    { value: '7', label: 'featured projects' },
-    { value: '100k+', label: 'products backfilled into search' },
-    { value: '4', label: 'checkout flows shipped' },
-    { value: '3', label: 'devs on my team' },
+  about: [
+    'I like spike-first planning, clear failure logging and writing things down so the next person does not have to guess.',
+    'Years of hands-on work as a Full-Stack Web Developer with the Duda website platform, Taiwan payment and logistics providers, multi-tenant Firebase and Firestore architecture, and various API integrations.',
+    'I also have a background in web design from creating website mock-ups and logos in Adobe Photoshop.',
+  ],
+  // Small label/value tiles at the bottom of the About card.
+  facts: [
+    { label: 'Experience', value: '7+ years' },
+    { label: 'Focus', value: 'Web Development' },
+    { label: 'Stack', value: 'Full-Stack' },
+    { label: 'Off the clock', value: 'Videos, games, maps' },
   ],
 }
 
+// Secondary links shown under the email button in the contact section.
 export const links = [
   { label: 'GitHub', href: 'https://github.com/GlennJoseph' },
-  // Add more when ready, for example:
+  { label: 'YouTube', href: 'https://www.youtube.com/@noirph' },
   // { label: 'LinkedIn', href: 'https://www.linkedin.com/in/your-handle' },
-  // { label: 'Email', href: 'mailto:you@example.com' },
+]
+
+export const hobbies = [
+  {
+    title: 'Noir PH on YouTube',
+    body: 'I dabble in making videos on my own channel. Shooting, editing in DaVinci Resolve and making the thumbnails in Photoshop.',
+    href: 'https://www.youtube.com/@noirph',
+    cta: 'Visit the channel',
+    icon: 'play',
+  },
+  {
+    title: 'Gaming',
+    body: 'I play a wide mix of games. Good for unwinding, and they shape how I think about UI and feedback.',
+    icon: 'gamepad',
+  },
+  {
+    title: 'Geography',
+    body: 'Maps, flags, borders and capitals. Name a country and I will probably have a fact about it.',
+    icon: 'globe',
+  },
 ]
 
 export const skills = [
   {
     group: 'Languages and frameworks',
-    items: ['PHP', 'Laravel', 'Composer', 'JavaScript', 'jQuery', 'HTML', 'CSS', 'Node.js', 'Next.js'],
+    items: ['PHP', 'Laravel', 'Composer', 'JavaScript', 'jQuery', 'HTML5', 'CSS', 'Node.js', 'Vue.js'],
   },
   {
     group: 'Data and search',
@@ -49,14 +78,9 @@ export const skills = [
   {
     group: 'Cloud and infrastructure',
     items: [
-      'Google App Engine',
       'Cloud Run',
       'Secret Manager',
       'Cloud Scheduler',
-      'Linux (LAMP)',
-      'Windows (XAMPP)',
-      'Gitea',
-      'Bitwarden',
     ],
   },
   {
@@ -64,7 +88,7 @@ export const skills = [
     items: [
       'ECPay',
       'NewebPay',
-      'LINE Pay',
+      'LINEPay',
       'Stripe',
       'Duda APIs',
       'Perplexity API',
@@ -73,122 +97,106 @@ export const skills = [
     ],
   },
   {
+    group: 'Design and video',
+    items: [
+      'Adobe Photoshop',
+      'DaVinci Resolve',
+      'Website mock-ups',
+      'Logo design',
+      'Responsive web design',
+    ],
+  },
+  {
     group: 'Tools and practices',
     items: [
       'Git',
       'GitHub',
       'VS Code',
+      'Gitea',
       'Postman',
       'ngrok',
-      'Webhook design',
-      'Idempotency',
-      'Failure logging',
     ],
   },
 ]
 
+// Screenshots: put files in /public/projects/<project id>/ and list them in that
+// project's images array. Paths start at the site root (no /public prefix):
+//   images: [
+//     { src: '/projects/ecommerce-platform/checkout.png', alt: 'Checkout page with delivery options', caption: 'Delivery-first checkout' },
+//   ],
+// The first 4 show as thumbnails on the card; all of them open in the viewer.
+// Blur or crop out client names, logos and customer data before adding.
 export const projects = [
   {
     id: 'ecommerce-platform',
     title: 'Multi-tenant headless e-commerce platform',
     subtitle: 'Taiwan market',
-    role: 'Backend lead',
+    role: 'Lead developer',
     featured: true,
-    stack: ['Laravel', 'PHP', 'Firestore', 'Typesense', 'Google Cloud', 'Next.js', 'ECPay'],
-    problem:
-      'Merchants needed a shared platform with their own catalog, orders, checkout and local delivery options, plus fast search over hundreds of thousands of products.',
-    highlights: [
-      'Designed a multi-tenant Firestore structure: each merchant is a tenant with products, variant subcollections, inventory, orders, coupons, shipping and payment settings.',
-      'Built search on Typesense with a shared multi-tenant index, Chinese-language support, a mandatory tenant filter guard and zero-downtime schema changes.',
-      'Ran platform-wide backfills across hundreds of thousands of products with throttling and resume support.',
-      'Rewrote the product list endpoint on top of search while keeping the API contract, so the frontend needed no changes.',
-      'Built delivery-first checkout covering four flows: store pickup or home delivery, each with cash on delivery or prepay.',
-      'Integrated ECPay logistics: checksum signing, store selection, idempotent order creation and status webhooks that update order state.',
-      'Moved invoicing into a provider-based system so merchants can run several invoice providers at once.',
-      'Added configurable order notification emails with merchant and customer defaults.',
-      'Extracted aggregate pricing and stock fields into a service, fixing falsy-zero and partial update bugs.',
+    images: [
+      { src: '/projects/headless-ecommerce/headless.png', alt: 'Ecommerce Dashboard Attributes', caption: 'Ecommerce Dashboard - Attributes' },
     ],
-    decisions: [
-      'Tenant filter is enforced server-side on every search, never trusted from the client.',
-      'Aliased collections let the search schema change without downtime.',
-      'Kept the existing API contract during the search rewrite to avoid a coordinated frontend release.',
+    stack: ['Laravel', 'PHP', 'Firestore', 'Typesense', 'Google Cloud', 'Next.js', 'ECPay', 'ECPay Logistics', 'LinePay', 'NewebPay'],
+    description:
+      'A shared e-commerce platform where each merchant runs their own catalog, orders, checkout and local delivery, with fast search across hundreds of thousands of products.',
+    highlights: [
+      'Designed the Firestore database so each merchant has their own products, orders, coupons, shipping and payment settings.',
+      'Built search on Typesense with a shared multi-tenant index and Traditional Chinese-language support.',
+      'Loaded hundreds of thousands of existing products into search.',
+      'Built a checkout for store pickup or home delivery, with cash on delivery or prepay.',
+      'Integrated ECPay logistics for store selection, shipping orders and delivery status updates.',
+      'Added order notification emails that merchants can customize.',
     ],
   },
   {
     id: 'hosting-dashboard',
     title: 'Hosting dashboard with billing automation',
     subtitle: 'Stripe driven site publishing',
-    role: 'Backend automation developer',
+    role: 'Lead developer',
     featured: true,
-    stack: ['PHP', 'Stripe', 'Firebase RTDB', 'Firebase Auth', 'Airtable', 'Duda APIs'],
-    problem:
-      'Payments, site publishing and records lived in different systems, and when one step failed it was hard to tell which one or to recover the order.',
-    highlights: [
-      'Stripe checkout and invoice webhooks trigger site publishing and database updates.',
-      'Added step-level failure logging with a stage field so broken steps are easy to query.',
-      'Built a rerun tool for failed order postings, sourcing data from Airtable because payment events expire.',
-      'Fixed a country-prefix bug where a parent account product code was applied to a member order in another country.',
-      'Handled regional tax rules, including Taiwan tax-inclusive pricing.',
+    images: [
+      { src: '/projects/hosting-dashboard/hosting-dash.png', alt: 'Hosting Dashboard', caption: 'Hosting Dashboard' },
+      { src: '/projects/hosting-dashboard/hosting-checkout.png', alt: 'Hosting Checkout', caption: 'Hosting Checkout' }
     ],
-    decisions: [
-      'Log the failing stage, not just the error, so support can filter by where things broke.',
-      'Recovery reads from the durable record (Airtable), not from short-lived payment events.',
+    stack: ['PHP', 'Stripe', 'Firebase RTDB', 'Firebase Auth', 'Airtable', 'Duda API'],
+    description:
+      'A hosting dashboard where a Stripe payment automatically publishes the customer\'s site and updates their records, with step-by-step logging and a way to recover failed orders.',
+    highlights: [
+      'Uses Firebase Auth for login, so the customer can see their hosting dashboard and order history.',
+      'Connected Stripe payments to site publishing in Duda, so a paid order sets up the customer site automatically.',
+      'Updates logs of each subscription in Firebase Realtime Database and Airtable, so the team can see what happened and recover failed orders.',
+      'Handled regional tax rules, including Taiwan tax-inclusive pricing.',
     ],
   },
   {
     id: 'payment-gateway-app',
     title: 'Embedded payment gateway app',
     subtitle: 'For a website builder checkout',
-    role: 'Developer',
+    role: 'Lead developer',
     featured: true,
-    stack: ['PHP', 'JavaScript', 'Duda app framework', 'ECPay', 'LINE Pay'],
-    problem:
-      'The website builder native checkout did not support the payment methods Taiwan shoppers expect.',
+    images: [],
+    stack: ['PHP', 'JavaScript', 'Duda App API', 'ECPay', 'LINEPay'],
+    description:
+      'An app that adds ECPay and LINEPay to a website builder\'s built-in checkout, so Taiwan shoppers can pay the way they expect.',
     highlights: [
-      'Built an app that enables ECPay embedded checkout and LINE Pay on the platform native ecommerce checkout.',
-      'Debugged the ATM payment flow and redirect behavior tied to specific payment types.',
-      'Worked through Laravel route ordering and PHP redirect handling for gateway callbacks.',
-      'Implemented encrypted payload handling for logistics responses.',
-    ],
-    decisions: [
-      'Store callback state server-side and rebuild it on return, since vendors can truncate callback URLs.',
+      'Built an app that adds ECPay and LINEPay to the platform checkout.',
+      'Handled the callbacks that payment providers send back after a payment.',
+      'Handled encrypted responses from the logistics provider.',
     ],
   },
   {
     id: 'widget-library',
     title: 'Reusable storefront widget library',
     subtitle: 'Cart, product and checkout widgets',
-    role: 'Developer and architect',
+    role: 'Lead developer',
     featured: false,
-    stack: ['JavaScript', 'jQuery', 'CSS', 'Widget API'],
-    problem:
-      'Storefront widgets had grown one at a time and duplicated a lot of logic across client sites.',
+    images: [],
+    stack: ['JavaScript', 'jQuery', 'CSS', 'Duda API'],
+    description:
+      'A set of cart, product and checkout widgets used across client storefronts, built around one shared core instead of copy-pasted code.',
     highlights: [
       'Built cart, featured products, product details and related products widgets.',
-      'Proposed a shared core plugin to cut duplicated logic and merge overlapping widgets.',
-      'Split checkout into buyer and recipient information with delivery-specific fields.',
-      'Audited widgets across 11 client sites to find hidden obsolete widgets without full API access.',
-    ],
-    decisions: ['One shared core instead of copy-pasted helpers in every widget.'],
-  },
-  {
-    id: 'dealer-locator',
-    title: 'Dealer locator and quote request system',
-    subtitle: 'Furniture brand website',
-    role: 'Full-stack developer',
-    featured: false,
-    stack: ['JavaScript', 'jQuery', 'PHP', 'PHPMailer', 'Google Geocoding', 'Slick.js'],
-    problem:
-      'Visitors needed to find a nearby dealer and send a quote request for several products in one go.',
-    highlights: [
-      'Dealer finder using pre-geocoded locations and Haversine distance, with the chosen dealer saved in sessionStorage.',
-      'Quote cart in localStorage with a header dropdown, quantity controls and removal.',
-      'Styled HTML email submission over SMTP with a confirmation popup.',
-      'Product image slider with mobile fixes for center mode width bugs.',
-    ],
-    decisions: [
-      'Geocoding goes through the PHP backend, since the API key cannot be restricted by referrer.',
-      'Frontend validation is the main gate, backend validation stays as an API safeguard.',
+      'Split checkout into buyer and recipient details, with fields for each delivery type.',
     ],
   },
   {
@@ -197,86 +205,43 @@ export const projects = [
     subtitle: 'Stateless API on Cloud Run',
     role: 'Lead developer',
     featured: true,
+    images: [],
     stack: ['Node.js', 'Cloud Run', 'Secret Manager', 'Perplexity API', 'Postman'],
-    problem:
-      'Product copy was written with tooling that had no export and no API, so it could not be automated.',
+    description:
+      'An API on Cloud Run that turns product data into ready-to-use copy with an LLM: a heading, short and long descriptions, and disclaimers.',
     highlights: [
-      'Receives product data as JSON, calls an LLM with reconstructed prompts and returns strict JSON: heading, short copy, long copy and disclaimers.',
-      'Started with a feasibility spike: minimal Cloud Run service, secrets wiring, one real call, then checked the output format.',
-      'Versioned prompt files and a regression suite built from known failure cases.',
-      'Calls run in about 4 seconds and cost a fraction of a cent each.',
-      'My first Node.js and Google Cloud project, delivered with a spike-first approach.',
-    ],
-    decisions: [
-      'Planned in nine phases with go/no-go checkpoints.',
-      'Scope kept to the API layer only.',
+      'Takes product data and returns ready-to-use copy: a heading, short and long descriptions, and disclaimers.',
+      'Started with a small proof of concept before building the full service.',
+      'Kept prompts versioned and tested them against past problem cases.',
     ],
   },
   {
-    id: 'holiday-datepicker',
-    title: 'Holiday-aware date picker',
-    subtitle: 'Booking and delivery dates',
-    role: 'Developer',
-    featured: false,
-    stack: ['Flatpickr', 'PHP', 'Airtable', 'localStorage'],
-    problem: 'Customers could pick delivery or booking dates that fell on holidays.',
-    highlights: [
-      'Disables holidays using data from Airtable through a PHP intermediary.',
-      'Caches the list in localStorage with a time-to-live to cut requests.',
-      'Extended the holiday dataset through 2036.',
+    id: 'pasabuy-tool',
+    title: 'Pasabuy order tracker',
+    subtitle: 'Family business tool',
+    role: 'Solo developer',
+    featured: true,
+    images: [
+      { src: '/projects/pasabuy/pasabuy-orders.png', alt: 'Orders tab on desktop with trip picker, totals and an order card', caption: 'Orders on desktop' },
+      { src: '/projects/pasabuy/pasabuy-orders-mobile.png', alt: 'Orders tab on a phone with bottom navigation', caption: 'Orders on mobile' },
     ],
-    decisions: ['PHP sits in front of Airtable so the API key never reaches the browser.'],
+    stack: ['Vue', 'Vite', 'JavaScript', 'Google Sheets API', 'Google OAuth', 'Cloudflare Pages'],
+    description:
+      'An order tracker for Ate Lina\'s S&R Pasabuy, the small pasabuy business I run with my mom. It keeps orders, buyers, fees and payment status in one place, on desktop and phone.',
+    highlights: [
+      'Reads and writes orders in the Google Sheet we already used, so there is no separate database to maintain.',
+      'Groups orders by buyer and trip, and works out the 10% pasabuy fee with a ₱100 minimum.',
+      'Tracks whether each order is paid, bought and delivered, with filters for what still needs doing.',
+      'Makes an order summary image that can be copied or shared straight to a buyer.',
+      'Built to work well on a phone so my mom can use it too.',
+      'Has tabs for buyers, items and trips.',
+    ],
   },
 ]
 
 export const smallerWork = [
   'Analyzed about 100 support tickets to find why developers get pulled in, and proposed a cleaner intake process.',
   'Audited Laravel file upload limits across PHP, web server and framework validation layers.',
-  'Fixed Traditional Chinese character encoding issues.',
   'Set up Google Cloud Scheduler cron jobs.',
-  'Translated and analyzed a 30-page member registration flow document for a software proposal.',
-  'Set up a Linux dev machine with shared peripherals, DNS fixes and PHP extension troubleshooting.',
-]
-
-export const lessons = [
-  {
-    title: 'Fetch, then merge nested Firestore maps',
-    body: 'Updating a nested map without reading it first overwrites sibling keys. Read, merge, then write.',
-    tag: 'Firestore',
-  },
-  {
-    title: '0 is a real value',
-    body: 'PHP ?? keeps 0, so a price of 0 slips through. Price checks need an explicit > 0.',
-    tag: 'PHP',
-  },
-  {
-    title: 'No case-insensitive queries',
-    body: 'Firestore cannot match case-insensitively on the server. Store a lowercase copy of the field.',
-    tag: 'Firestore',
-  },
-  {
-    title: 'Vendors truncate callback URLs',
-    body: 'Payment providers can cut long return URLs without warning. Keep state server-side and rebuild it on return.',
-    tag: 'Payments',
-  },
-  {
-    title: 'Proxying can break hosted pages',
-    body: 'Serving a vendor hosted page through your own server can break its assets. Link to their domain directly.',
-    tag: 'Payments',
-  },
-  {
-    title: 'Catch \\Throwable, not just \\Exception',
-    body: 'Calling an undefined method is a fatal Error, which catch (\\Exception) misses.',
-    tag: 'PHP',
-  },
-  {
-    title: 'Check composer install first',
-    body: 'A deploy that skipped composer install can look exactly like a config problem.',
-    tag: 'Deploys',
-  },
-  {
-    title: 'Throttle bulk search imports',
-    body: 'Large imports can starve a shared search server. Pause between pages and make the job resumable.',
-    tag: 'Search',
-  },
+  'Set up a Linux dev machine with DNS fixes and PHP extension troubleshooting.',
 ]

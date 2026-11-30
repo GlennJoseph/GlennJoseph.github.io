@@ -1,9 +1,17 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import ImageLightbox from './ImageLightbox.vue'
 
 const props = defineProps({
   project: { type: Object, required: true },
 })
+
+// Up to 4 thumbnails show on the card; the 4th says "+N" when there are more.
+const MAX_THUMBS = 4
+const images = computed(() => props.project.images || [])
+const thumbs = computed(() => images.value.slice(0, MAX_THUMBS))
+const extra = computed(() => images.value.length - MAX_THUMBS)
+const viewing = ref(-1)
 
 // Featured projects start expanded so the strongest work is readable without clicking.
 const expanded = ref(props.project.featured)
@@ -20,11 +28,27 @@ const bodyId = `project-${props.project.id}`
       <span class="role">{{ project.role }}</span>
     </header>
 
-    <p class="problem"><strong>Problem.</strong> {{ project.problem }}</p>
+    <p class="description">{{ project.description }}</p>
 
     <div class="stack">
       <span v-for="s in project.stack" :key="s" class="chip">{{ s }}</span>
     </div>
+
+    <ul v-if="thumbs.length" class="gallery" :class="`n${thumbs.length}`">
+      <li v-for="(img, i) in thumbs" :key="img.src">
+        <button
+          type="button"
+          class="thumb"
+          :aria-label="`View screenshot ${i + 1} of ${images.length}${img.caption ? ': ' + img.caption : ''}`"
+          @click="viewing = i"
+        >
+          <img :src="img.src" :alt="img.alt || ''" loading="lazy" decoding="async" />
+          <span v-if="i === MAX_THUMBS - 1 && extra > 0" class="more">+{{ extra }}</span>
+        </button>
+      </li>
+    </ul>
+
+    <ImageLightbox v-if="images.length" v-model:index="viewing" :images="images" :title="project.title" />
 
     <button
       type="button"
@@ -40,18 +64,9 @@ const bodyId = `project-${props.project.id}`
     </button>
 
     <div v-show="expanded" :id="bodyId" class="body">
-      <div>
-        <h4>What I did</h4>
-        <ul>
-          <li v-for="h in project.highlights" :key="h">{{ h }}</li>
-        </ul>
-      </div>
-      <div class="decisions">
-        <h4>Key decisions</h4>
-        <ul>
-          <li v-for="d in project.decisions" :key="d">{{ d }}</li>
-        </ul>
-      </div>
+      <ul :class="{ single: project.highlights.length <= 3 }">
+        <li v-for="h in project.highlights" :key="h">{{ h }}</li>
+      </ul>
     </div>
   </article>
 </template>
@@ -88,18 +103,73 @@ h3 {
   color: var(--accent-text);
 }
 
-.problem {
+.description {
   margin: 16px 0;
+  color: var(--muted);
 }
 
-.problem strong {
-  color: var(--accent-text);
-}
 
 .stack {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.gallery {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* One or two images get more room so a single screenshot isn't a tiny tile. */
+.gallery.n1 {
+  grid-template-columns: minmax(0, 520px);
+}
+
+.gallery.n2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-2);
+  cursor: zoom-in;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.thumb:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.more {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(7, 6, 11, 0.65);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 700;
 }
 
 .toggle {
@@ -126,23 +196,11 @@ h3 {
 }
 
 .body {
-  display: grid;
-  grid-template-columns: 1.7fr 1fr;
-  gap: 28px;
   margin-top: 18px;
   padding-top: 18px;
   border-top: 1px dashed var(--border);
 }
 
-h4 {
-  margin: 0 0 10px;
-  font-size: 13px;
-  font-family: var(--mono);
-  font-weight: 500;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
 
 ul {
   margin: 0;
@@ -150,15 +208,24 @@ ul {
   font-size: 15px;
 }
 
-li + li {
-  margin-top: 8px;
+/* Bottom margin (not li + li top margin) so both columns start level. */
+li {
+  margin-bottom: 8px;
 }
 
-.decisions {
-  background: var(--surface-2);
-  border-radius: 10px;
-  padding: 16px 18px;
-  align-self: start;
+/* Full card width is too long a line to read, so the list flows into two columns. */
+.body ul {
+  columns: 2;
+  column-gap: 36px;
+}
+
+/* Short lists (3 or fewer) stay in one column. */
+.body ul.single {
+  columns: 1;
+}
+
+.body li {
+  break-inside: avoid;
 }
 
 @media (max-width: 760px) {
@@ -169,9 +236,15 @@ li + li {
     flex-direction: column;
     gap: 10px;
   }
-  .body {
+  .body ul {
+    columns: 1;
+  }
+  .gallery,
+  .gallery.n2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gallery.n1 {
     grid-template-columns: 1fr;
-    gap: 20px;
   }
 }
 </style>
