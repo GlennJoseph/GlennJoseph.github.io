@@ -5,7 +5,7 @@ export const profile = {
   name: 'Glenn',
   title: 'Building things for the web',
   tagline:
-    'I\'m a Full-Stack Web Developer with over 7 years of experience who builds reliable, clean, and modern website solutions.',
+    'I\'m a Full-Stack Web Developer with over 6 years of experience who builds reliable, clean, and modern website solutions.',
   location: 'Taiwan market focus',
   // Files in /public are served from the site root, so /public/idsquare.png is '/idsquare.png'.
   photo: '/idsquare.png',
@@ -25,7 +25,7 @@ export const profile = {
   ],
   // Small label/value tiles at the bottom of the About card.
   facts: [
-    { label: 'Experience', value: '7+ years' },
+    { label: 'Experience', value: '6+ years' },
     { label: 'Focus', value: 'Web Development' },
     { label: 'Stack', value: 'Full-Stack' },
     { label: 'Off the clock', value: 'Videos, games, maps' },
