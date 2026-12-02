@@ -74,10 +74,13 @@ const initial = profile.name.charAt(0)
   align-items: center;
 }
 
+/* Poppins runs wide, so the size is a bit smaller and lines are balanced
+   to avoid a single word ("web") wrapping onto its own line. */
 h1 {
-  font-size: clamp(34px, 6vw, 56px);
+  font-size: clamp(32px, 5.2vw, 52px);
   letter-spacing: -0.025em;
-  line-height: 1.08;
+  line-height: 1.1;
+  text-wrap: balance;
 }
 
 .tagline {
@@ -119,8 +122,9 @@ h1 {
   bottom: 0;
   height: 300px;
   border-radius: 50%;
-  background: linear-gradient(180deg, #ff3ea5 0%, #c13cff 50%, #8538ff 100%);
-  box-shadow: 0 0 80px rgba(193, 60, 255, 0.45);
+  /* Violet synthwave: light violet at the top down to deep indigo. */
+  background: linear-gradient(180deg, #b77bff 0%, #8538ff 50%, #4a1fd6 100%);
+  box-shadow: 0 0 80px rgba(133, 56, 255, 0.5);
 }
 
 .portrait img {
