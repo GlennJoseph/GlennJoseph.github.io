@@ -10,7 +10,7 @@ export const profile = {
   // Files in /public are served from the site root, so /public/idsquare.png is '/idsquare.png'.
   photo: '/idsquare.png',
   // Put the PDF in /public with this exact name.
-  resume: '/resume-deleon-2027.pdf',
+  resume: '/resume-deleon.pdf',
   email: 'glennjosephdl@gmail.com',
   journey: [
     { years: '2021 - 2026', role: 'Web Developer Supervisor', note: 'Leading the dev team, integrations and harder technical work.' },
