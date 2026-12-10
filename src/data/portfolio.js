@@ -13,7 +13,7 @@ export const profile = {
   resume: '/resume-deleon.pdf',
   email: 'glennjosephdl@gmail.com',
   journey: [
-    { years: '2021 - 2026', role: 'Web Developer Supervisor', note: 'Leading the dev team, integrations and harder technical work.' },
+    { years: '2021 - 2026', role: 'Technical Solutions Manager', note: 'Leading the dev team, integrations and harder technical work.' },
     { years: '2020 - 2021', role: 'Web Developer', note: 'Custom workarounds on the Duda platform with HTML, CSS, JS, jQuery and PHP.' },
     { years: '2019 - 2020', role: 'Web Designer', note: 'Website mock-ups and logos in Photoshop, then building the sites in Duda.' },
     { years: '2014 - 2018', role: 'BS Computer Science', note: 'Batangas State University' },
